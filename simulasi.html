@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visualisasi Limit Aljabar: Delta Time & FPS</title>
+    <link rel="stylesheet" href="simulasi.css" />
+  </head>
+  <body>
+    <div class="panel">
+      <h2>Uji Limit Aljabar (Visualisasi FPS)</h2>
+
+      <div class="rumus">
+        f(&Delta;t) = 1 / &Delta;t<br />
+        Limit &Delta;t &rarr; 0 = Pergerakan Mulus (Kontinu)
+      </div>
+
+      <div class="kontrol">
+        <label>Geser Slider: Atur Mendekati Nol Limit (&Delta;t)</label>
+        <input type="range" id="sliderWaktu" min="0" max="100" value="0" />
+        <div class="slider-labels">
+          <span>&larr; Lambat (&Delta;t Besar)</span>
+          <span>Cepat (&Delta;t Mendekati 0) &rarr;</span>
+        </div>
+      </div>
+
+      <div class="indikator">
+        <div class="box-data">
+          <h3 id="teksDt">0.250 s</h3>
+          <p>Jeda Waktu (&Delta;t)</p>
+        </div>
+        <div class="box-data">
+          <h3 id="teksFps">4</h3>
+          <p>Frames Per Second</p>
+        </div>
+      </div>
+
+      <canvas id="layarGame" width="670" height="280"></canvas>
+
+      <div class="hint">
+        Perhatikan jarak jejak cahaya. Jeda waktu besar menghasilkan jejak
+        terputus (Diskontinu).
+      </div>
+    </div>
+
+    <script src="simulasi.js"></script>
+  </body>
+</html>
